@@ -1,0 +1,45 @@
+# Local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Generated data, model outputs, and submissions
+data/
+output/
+outputs/
+results/
+logs/
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.ply
+*.pt
+*.pth
+*.ckpt
+
+# External repositories cloned by setup.sh
+gaussian-splatting/
+mip-splatting/
+
+# OS/editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Legacy local ignore file
+.gitignore.txt

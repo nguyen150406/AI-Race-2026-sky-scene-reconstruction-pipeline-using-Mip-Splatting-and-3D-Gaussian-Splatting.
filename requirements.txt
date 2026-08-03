@@ -1,0 +1,49 @@
+# =============================================================================
+# requirements.txt  –  AI Race 2026 | 3D Gaussian Splatting
+#
+# This file covers:
+#   1. Core 3D-GS runtime dependencies (mirrors the official repo's environment.yml)
+#   2. Image I/O and geometry utilities for our custom scripts
+#   3. Evaluation metrics (LPIPS, SSIM, PSNR)
+#
+# The heavy CUDA extensions (diff-gaussian-rasterization, simple-knn) are
+# installed separately via `pip install <path>` in setup.sh because they
+# require compilation against the local CUDA / PyTorch ABI.
+#
+# Install:  pip install -r requirements.txt
+# =============================================================================
+
+# ── Core scientific stack ─────────────────────────────────────────────────────
+numpy>=1.23.0,<2.0.0
+scipy>=1.10.0
+
+# ── Image I/O ─────────────────────────────────────────────────────────────────
+Pillow>=9.5.0
+imageio>=2.28.0
+opencv-python>=4.7.0
+
+# ── 3D-GS official dependencies ───────────────────────────────────────────────
+# (mirrors environment.yml from graphdeco-inria/gaussian-splatting)
+plyfile>=0.7.4          # read/write PLY point-cloud files (.ply)
+tqdm>=4.65.0            # progress bars in training loops
+
+# ── PyTorch-based image quality metrics ───────────────────────────────────────
+# torchvision is needed for SSIM utilities inside 3D-GS
+torchvision>=0.15.0
+
+# ── LPIPS (Learned Perceptual Image Patch Similarity) ────────────────────────
+# Used directly in evaluation and score computation
+lpips>=0.1.4
+
+# ── Additional utilities used by our pipeline scripts ─────────────────────────
+pandas>=2.0.0           # parsing test_poses.csv cleanly
+colorama>=0.4.6         # cross-platform coloured terminal output
+scikit-image>=0.21.0    # SSIM computation in evaluate_local.py
+
+# ── Mip-Splatting dependencies ────────────────────────────────────────────────
+# open3d is used by Mip-Splatting's train.py for point cloud processing.
+# Installation may fail on some systems; it's optional.
+# open3d>=0.17.0
+
+# Note: submodule CUDA wheels (diff-gaussian-rasterization, simple-knn)
+# are built and installed by setup.sh – do NOT add them here.
